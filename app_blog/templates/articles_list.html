@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Публікації</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Головна</a> |
+        <a href="{% url 'articles-list' %}">Всі публікації</a>
+    </nav>
+
+    <h1>Публікації</h1>
+    {% if category %}
+        <h3>Категорія: {{ category }}</h3>
+        <p><a href="{% url 'articles-list' %}">Показати всі публікації</a></p>
+    {% endif %}
+
+    {% for item in items %}
+        <div class="articles-row">
+            <a href="{{ item.get_absolute_url }}">
+                <h4>{{ item.title }}</h4>
+            </a>
+            <h5>
+                {{ item.pub_date|date:"j E Y"|safe|linebreaks }}
+            </h5>
+            <p>
+                {{ item.description|safe|escape|striptags|truncatewords_html:32 }}
+            </p>
+            {% if item.images.all %}
+                <div class="container-image">
+                    <img class="img" src="{{ item.images.all.0.image.url }}" alt="{{ item.title }}" />
+                </div>
+            {% endif %}
+            <div class="clearfix"></div>
+        </div>
+    {% empty %}
+        <p>Публікацій поки немає.</p>
+    {% endfor %}
+</body>
+</html>
