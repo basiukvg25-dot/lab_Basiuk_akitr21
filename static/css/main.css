@@ -1,0 +1,62 @@
+/* Файл стилів клієнтської частини блогу: main.css (Басюк В.В., АКІТР-21) */
+@import url('https://fonts.googleapis.com/css?family=Ubuntu&display=swap');
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 18px;
+    }
+}
+
+body {
+    background-image: url('../img/bg.jpg');
+    background-repeat: repeat-y;
+    background-size: cover;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+div > h1 {
+    color: #fff;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+body > div > nav > div > a > h4,
+nav a h4,
+nav a {
+    color: #fff;
+    font-family: 'Ubuntu', sans-serif;
+    margin-right: 12px;
+    display: inline-block;
+}
+
+.article-block,
+.articles-row {
+    background: #fff;
+    color: #383838;
+    font-family: 'Ubuntu', sans-serif;
+    box-shadow: 2px 2px 1px #ccc;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.article-block a,
+.articles-row a {
+    color: #383838;
+    font-family: 'Ubuntu', sans-serif;
+    text-decoration: none;
+}
+
+.article-block a:hover,
+.articles-row a:hover {
+    text-decoration: underline;
+}
+
+body > div > div > ol > li {
+    margin: 0 5px;
+}
+
+div.container-image > img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}

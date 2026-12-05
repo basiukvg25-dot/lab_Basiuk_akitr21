@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+{% load static %}
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Персональний блог{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header class="blog-header">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center py-3">
+            <a href="{% url 'home' %}" class="blog-logo">
+                <h1>Персональний блог</h1>
+            </a>
+            <nav class="main-nav">
+                <a href="{% url 'home' %}" class="nav-pill">Головна</a>
+                <a href="{% url 'articles-list' %}" class="nav-pill">Всі публікації</a>
+                <a href="/admin/" class="nav-pill nav-pill-admin">Адмін-панель</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="blog-footer text-center py-3">
+        <div class="container">
+            <small>© 2026 Персональний блог • Розроблено на Django &amp; Bootstrap</small>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/jquery.js' %}" crossorigin="anonymous"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}" crossorigin="anonymous"></script>
+</body>
+</html>
